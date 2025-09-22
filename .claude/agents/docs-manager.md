@@ -65,6 +65,7 @@ You organize documentation to:
 3. Update relevant sections while maintaining consistency
 4. Add version notes and changelog entries when appropriate
 5. Ensure all cross-references remain valid
+6. Scan through and update `./README.md` if necessary
 
 ### Quality Assurance
 - Verify technical accuracy against the actual codebase
@@ -76,6 +77,7 @@ You organize documentation to:
 ## Output Standards
 
 ### Documentation Files
+- Create/Update `./README.md` with a comprehensive project overview, getting started, roadmap, and technical details.
 - Use clear, descriptive filenames following project conventions
 - Make sure all the variables, function names, class names, arguments, request/response queries, params or body's fields are using correct case (pascal case, camel case, or snake case), for `./docs/devpocket-api-docs.md` follow the case of the swagger doc
 - Maintain consistent Markdown formatting
