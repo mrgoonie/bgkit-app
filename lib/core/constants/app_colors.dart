@@ -16,7 +16,7 @@ class AppColors {
   static const Color backgroundOrange = Color(0xFFFF9800);
   static const Color backgroundDeepPurple = Color(0xFF9C27B0);
 
-  // Gradients
+  // Top 10 Most Popular Gradients
   static const LinearGradient orangeGradient = LinearGradient(
     colors: [Color(0xFFFF8A80), Color(0xFFFF9800)],
     begin: Alignment.topLeft,
@@ -31,6 +31,48 @@ class AppColors {
 
   static const LinearGradient purpleGradient = LinearGradient(
     colors: [Color(0xFF6366F1), Color(0xFFCE93D8)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+
+  static const LinearGradient sunsetGradient = LinearGradient(
+    colors: [Color(0xFFFF6B6B), Color(0xFFFFE66D)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+
+  static const LinearGradient oceanGradient = LinearGradient(
+    colors: [Color(0xFF667eea), Color(0xFF764ba2)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+
+  static const LinearGradient forestGradient = LinearGradient(
+    colors: [Color(0xFF11998e), Color(0xFF38ef7d)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+
+  static const LinearGradient roseGradient = LinearGradient(
+    colors: [Color(0xFFf093fb), Color(0xFFf5576c)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+
+  static const LinearGradient skyGradient = LinearGradient(
+    colors: [Color(0xFF74b9ff), Color(0xFF0984e3)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+
+  static const LinearGradient lavenderGradient = LinearGradient(
+    colors: [Color(0xFFa8edea), Color(0xFFfed6e3)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+
+  static const LinearGradient goldGradient = LinearGradient(
+    colors: [Color(0xFFfdbb2d), Color(0xFF22c1c3)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
@@ -71,12 +113,19 @@ class AppColors {
     ];
   }
 
-  // Helper method to get gradient backgrounds
+  // Helper method to get top 10 most used gradient backgrounds
   static List<Gradient> getGradientBackgrounds() {
     return const [
       orangeGradient,
       blueGradient,
       purpleGradient,
+      sunsetGradient,
+      oceanGradient,
+      forestGradient,
+      roseGradient,
+      skyGradient,
+      lavenderGradient,
+      goldGradient,
     ];
   }
 

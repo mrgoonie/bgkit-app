@@ -21,7 +21,7 @@ class ExportService {
     }
   }
 
-  Future<void> shareImage(Uint8List imageBytes) async {
+  Future<void> shareImage(Uint8List imageBytes, {Rect? sharePositionOrigin}) async {
     try {
       // Get temporary directory
       final directory = await getTemporaryDirectory();
@@ -32,11 +32,12 @@ class ExportService {
       final imageFile = File(imagePath);
       await imageFile.writeAsBytes(imageBytes);
 
-      // Share the file
+      // Share the file with proper position origin for iOS
       await SharePlus.instance.share(
         ShareParams(
           files: [XFile(imagePath)],
           text: 'Created with BGKit',
+          sharePositionOrigin: sharePositionOrigin,
         ),
       );
 

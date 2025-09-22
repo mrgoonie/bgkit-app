@@ -49,5 +49,33 @@
 	<string>BGKit needs access to your photo library to import screenshots for editing.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>BGKit needs access to save edited screenshots to your photo library.</string>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Images</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>public.image</string>
+				<string>public.jpeg</string>
+				<string>public.png</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.bgkit.app</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>bgkit</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>

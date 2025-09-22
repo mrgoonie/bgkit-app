@@ -3,9 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../data/models/editor_state.dart';
+import '../../data/models/gradient_registry.dart';
+import '../../data/services/settings_service.dart';
+import '../../data/services/usage_analytics_service.dart';
 import '../../core/constants/app_colors.dart';
 
 class EditorNotifier extends Notifier<EditorState> {
+  SettingsService? _settingsService;
+  UsageAnalyticsService? _usageService;
+
   @override
   EditorState build() {
     _initializeState();
@@ -15,7 +21,24 @@ class EditorNotifier extends Notifier<EditorState> {
   final ImagePicker _imagePicker = ImagePicker();
 
   Future<void> _initializeState() async {
-    // Initialize any required state here
+    try {
+      _settingsService = await SettingsService.getInstance();
+      _usageService = await UsageAnalyticsService.getInstance();
+      final savedState = await _settingsService!.loadSettings();
+      state = savedState;
+    } catch (e) {
+      print('Error initializing settings: $e');
+    }
+  }
+
+  Future<void> _saveSettings() async {
+    try {
+      if (_settingsService != null) {
+        await _settingsService!.saveSettings(state);
+      }
+    } catch (e) {
+      print('Error saving settings: $e');
+    }
   }
 
   // Image Selection
@@ -49,18 +72,22 @@ class EditorNotifier extends Notifier<EditorState> {
   // Canvas Properties
   void updatePadding(double value) {
     state = state.copyWith(padding: value);
+    _saveSettings();
   }
 
   void updateBorderRadius(double value) {
     state = state.copyWith(borderRadius: value);
+    _saveSettings();
   }
 
   void updateShadowBlur(double value) {
     state = state.copyWith(shadowBlur: value);
+    _saveSettings();
   }
 
   void updateInset(double value) {
     state = state.copyWith(inset: value);
+    _saveSettings();
   }
 
   // Background
@@ -71,6 +98,7 @@ class EditorNotifier extends Notifier<EditorState> {
       backgroundGradient: null,
       backgroundImagePath: null,
     );
+    _saveSettings();
   }
 
   void updateBackgroundGradient(Gradient gradient) {
@@ -79,6 +107,13 @@ class EditorNotifier extends Notifier<EditorState> {
       backgroundType: BackgroundType.gradient,
       backgroundImagePath: null,
     );
+    _saveSettings();
+
+    // Track gradient usage
+    final gradientId = GradientRegistry.getGradientId(gradient);
+    if (gradientId != null && _usageService != null) {
+      _usageService!.recordBackgroundUsage(gradientId);
+    }
   }
 
   void updateBackgroundImage(String imagePath) {
@@ -87,6 +122,7 @@ class EditorNotifier extends Notifier<EditorState> {
       backgroundType: BackgroundType.image,
       backgroundGradient: null,
     );
+    _saveSettings();
   }
 
   // Aspect Ratio
@@ -95,6 +131,7 @@ class EditorNotifier extends Notifier<EditorState> {
       aspectRatio: ratio,
       aspectRatioName: name,
     );
+    _saveSettings();
   }
 
   void selectAspectRatioPreset(AspectRatioPreset preset) {
@@ -167,4 +204,31 @@ final aspectRatioPresetsProvider = Provider<List<AspectRatioPreset>>((ref) {
 
 final socialMediaPresetsProvider = Provider<List<SocialMediaPreset>>((ref) {
   return SocialMediaPreset.presets;
+});
+
+final mostUsedGradientsProvider = FutureProvider<List<GradientInfo>>((ref) async {
+  final usageService = await UsageAnalyticsService.getInstance();
+  final mostUsedIds = usageService.getMostUsedBackgrounds(limit: 10);
+
+  final List<GradientInfo> result = [];
+  for (final id in mostUsedIds) {
+    final gradientInfo = GradientRegistry.getGradientById(id);
+    if (gradientInfo != null) {
+      result.add(gradientInfo);
+    }
+  }
+
+  // If we have less than 10 used gradients, fill with default gradients
+  if (result.length < 10) {
+    final allGradients = GradientRegistry.getAllGradients();
+    final usedIds = mostUsedIds.toSet();
+
+    for (final gradient in allGradients) {
+      if (!usedIds.contains(gradient.id) && result.length < 10) {
+        result.add(gradient);
+      }
+    }
+  }
+
+  return result;
 });

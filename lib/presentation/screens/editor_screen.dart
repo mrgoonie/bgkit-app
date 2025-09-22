@@ -17,6 +17,7 @@ class EditorScreen extends ConsumerStatefulWidget {
 class _EditorScreenState extends ConsumerState<EditorScreen> {
   final ScreenshotController _screenshotController = ScreenshotController();
   final ExportService _exportService = ExportService();
+  final GlobalKey _shareButtonKey = GlobalKey();
 
   @override
   Widget build(BuildContext context) {
@@ -121,6 +122,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
                 // Share Button
                 Expanded(
                   child: ElevatedButton(
+                    key: _shareButtonKey,
                     onPressed: canExport ? () => _shareImage() : null,
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -160,7 +162,20 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
     try {
       final imageBytes = await _screenshotController.capture();
       if (imageBytes != null) {
-        await _exportService.shareImage(imageBytes);
+        // Get the position of the share button for iOS share sheet positioning
+        Rect? sharePosition;
+        if (_shareButtonKey.currentContext != null) {
+          final RenderBox renderBox = _shareButtonKey.currentContext!.findRenderObject() as RenderBox;
+          final offset = renderBox.localToGlobal(Offset.zero);
+          sharePosition = Rect.fromLTWH(
+            offset.dx,
+            offset.dy,
+            renderBox.size.width,
+            renderBox.size.height,
+          );
+        }
+
+        await _exportService.shareImage(imageBytes, sharePositionOrigin: sharePosition);
       }
     } catch (e) {
       _showErrorMessage('Error sharing image: $e');

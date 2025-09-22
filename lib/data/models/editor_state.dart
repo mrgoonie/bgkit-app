@@ -74,6 +74,109 @@ class EditorState {
       errorMessage: errorMessage ?? this.errorMessage,
     );
   }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'padding': padding,
+      'borderRadius': borderRadius,
+      'shadowBlur': shadowBlur,
+      'inset': inset,
+      'backgroundColor': backgroundColor.toARGB32(),
+      'backgroundGradient': backgroundGradient != null
+          ? _gradientToJson(backgroundGradient!)
+          : null,
+      'backgroundImagePath': backgroundImagePath,
+      'backgroundType': backgroundType.index,
+      'aspectRatio': aspectRatio,
+      'aspectRatioName': aspectRatioName,
+    };
+  }
+
+  factory EditorState.fromJson(Map<String, dynamic> json) {
+    return EditorState(
+      padding: _parseDouble(json['padding']) ?? AppConstants.defaultPadding,
+      borderRadius: _parseDouble(json['borderRadius']) ?? AppConstants.defaultBorderRadius,
+      shadowBlur: _parseDouble(json['shadowBlur']) ?? AppConstants.defaultShadowBlur,
+      inset: _parseDouble(json['inset']) ?? AppConstants.defaultInset,
+      backgroundColor: _parseColor(json['backgroundColor']) ?? AppColors.backgroundOrange,
+      backgroundGradient: json['backgroundGradient'] != null
+          ? _gradientFromJson(json['backgroundGradient'] as Map<String, dynamic>)
+          : null,
+      backgroundImagePath: json['backgroundImagePath'] as String?,
+      backgroundType: _parseBackgroundType(json['backgroundType']),
+      aspectRatio: _parseDouble(json['aspectRatio']) ?? AppConstants.aspectRatioAuto,
+      aspectRatioName: json['aspectRatioName'] as String? ?? 'Auto',
+    );
+  }
+
+  static double? _parseDouble(dynamic value) {
+    if (value is num) {
+      return value.toDouble();
+    }
+    return null;
+  }
+
+  static Color? _parseColor(dynamic value) {
+    if (value is int) {
+      return Color(value);
+    }
+    return null;
+  }
+
+  static BackgroundType _parseBackgroundType(dynamic value) {
+    if (value is int && value >= 0 && value < BackgroundType.values.length) {
+      return BackgroundType.values[value];
+    }
+    return BackgroundType.color;
+  }
+
+  static Map<String, dynamic> _gradientToJson(Gradient gradient) {
+    if (gradient is LinearGradient) {
+      return {
+        'type': 'linear',
+        'colors': gradient.colors.map((c) => c.toARGB32()).toList(),
+        'stops': gradient.stops,
+        'begin': [(gradient.begin as Alignment).x, (gradient.begin as Alignment).y],
+        'end': [(gradient.end as Alignment).x, (gradient.end as Alignment).y],
+      };
+    } else if (gradient is RadialGradient) {
+      return {
+        'type': 'radial',
+        'colors': gradient.colors.map((c) => c.toARGB32()).toList(),
+        'stops': gradient.stops,
+        'center': [(gradient.center as Alignment).x, (gradient.center as Alignment).y],
+        'radius': gradient.radius,
+      };
+    }
+    return {};
+  }
+
+  static Gradient? _gradientFromJson(Map<String, dynamic> json) {
+    final type = json['type'] as String?;
+    final colors = (json['colors'] as List?)?.map((c) => Color(c as int)).toList();
+    final stops = (json['stops'] as List?)?.map((s) => (s as num).toDouble()).toList();
+
+    if (type == 'linear' && colors != null) {
+      final begin = json['begin'] as List?;
+      final end = json['end'] as List?;
+      return LinearGradient(
+        colors: colors,
+        stops: stops,
+        begin: begin != null ? Alignment(begin[0], begin[1]) : Alignment.centerLeft,
+        end: end != null ? Alignment(end[0], end[1]) : Alignment.centerRight,
+      );
+    } else if (type == 'radial' && colors != null) {
+      final center = json['center'] as List?;
+      final radius = (json['radius'] as num?)?.toDouble();
+      return RadialGradient(
+        colors: colors,
+        stops: stops,
+        center: center != null ? Alignment(center[0], center[1]) : Alignment.center,
+        radius: radius ?? 0.5,
+      );
+    }
+    return null;
+  }
 }
 
 enum AspectRatioPreset {
