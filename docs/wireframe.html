@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BGKit App Wireframe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+        
+        .screen-container {
+            max-width: 420px;
+            background-color: white;
+            border: 1px solid #d1d5db;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            margin: 2rem auto;
+            overflow: hidden;
+        }
+
+        .screen-header {
+            background-color: #f9fafb;
+            padding: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: center;
+        }
+
+        .note {
+            position: relative;
+            background-color: #fffbeb;
+            border: 1px dashed #fcd34d;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #b45309;
+        }
+
+        .note::before {
+            content: "💡";
+            margin-right: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .modal-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            width: 90%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 8px;
+            background: #d1d5db;
+            outline: none;
+            opacity: 0.7;
+            transition: opacity .2s;
+            border-radius: 9999px;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #4f46e5;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+
+        .color-swatch {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid #e5e7eb;
+            cursor: pointer;
+        }
+        
+        .aspect-ratio-btn {
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+        .aspect-ratio-btn.active {
+            background-color: #e0e7ff;
+            border-color: #4f46e5;
+            color: #4f46e5;
+            font-weight: 500;
+        }
+
+        .section-title {
+            color: #4b5563;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+            text-align: left;
+        }
+        .wireframe-section {
+            padding: 1.5rem;
+            border-bottom: 8px solid #f3f4f6;
+        }
+        .wireframe-section:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto text-center mb-8">
+        <h1 class="text-3xl md:text-4xl font-bold text-gray-800">BGKit Mobile App Wireframe</h1>
+        <p class="text-gray-600 mt-2">Mô tả trực quan các màn hình và tính năng cốt lõi của ứng dụng.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Màn hình chính -->
+        <div class="col-span-1">
+            <h2 class="text-xl font-bold text-center mb-4 text-gray-700">1. Màn hình chính</h2>
+            <div class="screen-container">
+                <div class="p-8 flex flex-col items-center justify-center h-full">
+                    <div class="w-24 h-24 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-3xl flex items-center justify-center mb-4">
+                        <i class="fas fa-crop-alt text-4xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800">BGKit</h3>
+                    <p class="text-gray-500 mb-8">Phiên bản 1.5.16</p>
+                    
+                    <button class="w-full bg-indigo-600 text-white font-semibold py-3 px-4 rounded-lg mb-4 hover:bg-indigo-700 transition">Select from Photos</button>
+                    <button class="w-full bg-gray-200 text-gray-700 font-semibold py-3 px-4 rounded-lg mb-4 hover:bg-gray-300 transition">How to set up Share button</button>
+                    <button class="w-full bg-gray-200 text-gray-700 font-semibold py-3 px-4 rounded-lg hover:bg-gray-300 transition">How to use BGKit</button>
+                </div>
+            </div>
+            <div class="note">
+                <strong>Ghi chú:</strong>
+                <ul class="list-disc list-inside mt-2 space-y-1">
+                    <li><strong>Select from Photos:</strong> Mở thư viện ảnh của thiết bị để người dùng chọn ảnh chụp màn hình cần chỉnh sửa.</li>
+                    <li><strong>Các nút "How to...":</strong> Dẫn đến màn hình hướng dẫn (có thể là một WebView) để chỉ người dùng cách thiết lập và sử dụng ứng dụng.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Màn hình chỉnh sửa -->
+        <div class="col-span-1 lg:col-span-2">
+            <h2 class="text-xl font-bold text-center mb-4 text-gray-700">2. Màn hình chỉnh sửa (Core)</h2>
+            <div class="screen-container relative">
+                <!-- Vùng Canvas hiển thị -->
+                <div class="p-8 bg-gray-100 flex items-center justify-center h-[350px]">
+                    <div class="w-4/5 h-auto p-8 rounded-2xl shadow-2xl bg-gradient-to-br from-red-400 to-yellow-400">
+                        <div class="bg-white rounded-lg p-4 shadow-inner">
+                            <p class="text-xs font-semibold text-gray-800">GREG ISENBERG</p>
+                            <p class="text-xxs text-gray-500 mb-2">@gregisenberg</p>
+                            <p class="text-sm text-gray-900">it's 100x harder to go from $0 to $1k MRR than to go from $100k to $1M MRR</p>
+                            <div class="text-right text-xs text-gray-400 mt-2">Screenshot by BGKit.com</div>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Vùng điều khiển -->
+                <div class="p-4 bg-white">
+                    <!-- Sliders -->
+                    <div class="space-y-4 mb-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div><label class="text-sm font-medium text-gray-600">Shadow</label><input type="range" class="slider"></div>
+                            <div><label class="text-sm font-medium text-gray-600">Border Radius</label><input type="range" class="slider"></div>
+                            <div><label class="text-sm font-medium text-gray-600">Padding</label><input type="range" class="slider"></div>
+                            <div><label class="text-sm font-medium text-gray-600">Inset</label><input type="range" class="slider"></div>
+                        </div>
+                    </div>
+                     <!-- Tỷ lệ & Màu nền -->
+                    <div class="flex items-center space-x-2 overflow-x-auto pb-2 mb-4">
+                        <button class="aspect-ratio-btn active">Auto</button>
+                        <button class="aspect-ratio-btn">4:3</button>
+                        <button class="aspect-ratio-btn">16:9</button>
+                        <button class="aspect-ratio-btn">1:1</button>
+                        <button class="aspect-ratio-btn">...</button>
+                    </div>
+                    <div class="flex items-center space-x-2 overflow-x-auto pb-2 mb-4">
+                        <div class="color-swatch bg-gradient-to-br from-red-400 to-yellow-400"></div>
+                        <div class="color-swatch bg-gradient-to-br from-green-400 to-blue-500"></div>
+                        <div class="color-swatch bg-gradient-to-br from-purple-400 to-pink-500"></div>
+                        <div class="color-swatch bg-gray-800"></div>
+                        <div class="color-swatch border-2 border-dashed flex items-center justify-center text-gray-400"><i class="fas fa-ellipsis-h"></i></div>
+                    </div>
+                    <!-- Actions -->
+                    <div class="grid grid-cols-3 gap-2">
+                        <button class="col-span-1 bg-gray-200 text-gray-700 py-3 rounded-lg"><i class="fas fa-cog"></i></button>
+                        <button class="col-span-1 bg-gray-200 text-gray-700 py-3 rounded-lg"><i class="fas fa-save"></i> Save</button>
+                        <button class="col-span-1 bg-indigo-600 text-white py-3 rounded-lg"><i class="fas fa-share-square"></i> Share</button>
+                    </div>
+                </div>
+            </div>
+             <div class="note">
+                <strong>Ghi chú:</strong>
+                <ul class="list-disc list-inside mt-2 space-y-1">
+                    <li><strong>Canvas:</strong> Vùng xem trước trực tiếp, nơi mọi thay đổi được áp dụng ngay lập tức.</li>
+                    <li><strong>Sliders:</strong> Cho phép người dùng tinh chỉnh các thuộc tính thẩm mỹ một cách mượt mà.</li>
+                    <li><strong>Tỷ lệ (Aspect Ratio):</strong> Cung cấp các tỷ lệ phổ biến và nút "..." để mở các preset tối ưu cho mạng xã hội.</li>
+                    <li><strong>Màu nền:</strong> Cho phép chọn nhanh các màu nền đẹp mắt.</li>
+                    <li><strong>Actions:</strong>
+                        <ul class="list-['-_'] list-inside ml-4">
+                            <li><i class="fas fa-cog"></i>: Mở Modal Cài đặt (Watermark, Inset,...).</li>
+                            <li><i class="fas fa-save"></i>: Lưu ảnh vào thư viện.</li>
+                            <li><i class="fas fa-share-square"></i>: Mở Share Sheet của hệ thống.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Các modal và pop-up -->
+        <div class="col-span-1 lg:col-span-3 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Modal Cài đặt -->
+            <div>
+                 <h2 class="text-xl font-bold text-center mb-4 text-gray-700">3. Modal - Cài đặt</h2>
+                <div class="screen-container relative h-[450px]">
+                    <div class="h-full bg-gray-200 flex items-center justify-center text-gray-400 text-center p-4">
+                        (Màn hình chỉnh sửa ở nền)
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 bg-white rounded-t-2xl p-6 shadow-2xl">
+                        <h4 class="font-bold text-lg mb-4">Settings</h4>
+                        <div class="flex justify-between items-center mb-4">
+                            <label for="watermark" class="font-medium text-gray-700">Watermark</label>
+                            <div class="w-12 h-6 flex items-center bg-gray-300 rounded-full p-1 cursor-pointer">
+                                <div class="bg-white w-4 h-4 rounded-full shadow-md transform translate-x-6"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <label for="auto-inset" class="font-medium text-gray-700">Auto balance inset</label>
+                             <div class="w-12 h-6 flex items-center bg-gray-300 rounded-full p-1 cursor-pointer">
+                                <div class="bg-white w-4 h-4 rounded-full shadow-md transform translate-x-6"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="note">
+                    <strong>Ghi chú:</strong> Modal dạng "bottom sheet" cho phép người dùng bật/tắt watermark và các cài đặt khác mà không rời khỏi màn hình chính.
+                </div>
+            </div>
+
+             <!-- Modal Tỷ lệ khung hình MXH -->
+            <div>
+                <h2 class="text-xl font-bold text-center mb-4 text-gray-700">4. Modal - Tỷ lệ MXH</h2>
+                <div class="screen-container relative h-[450px]">
+                     <div class="h-full bg-gray-200 flex items-center justify-center text-gray-400 text-center p-4">
+                        (Màn hình chỉnh sửa ở nền)
+                    </div>
+                     <div class="absolute bottom-0 left-0 right-0 bg-white rounded-t-2xl p-6 shadow-2xl max-h-[70%] overflow-y-auto">
+                        <h4 class="font-bold text-lg mb-4">Social Media Sizes</h4>
+                        <div class="space-y-2">
+                            <details>
+                                <summary class="font-medium cursor-pointer list-none flex justify-between items-center">Facebook <i class="fas fa-chevron-down"></i></summary>
+                                <div class="pl-4 mt-2 space-y-1 text-gray-600">
+                                    <p>Event cover photo</p>
+                                    <p>Shared link</p>
+                                </div>
+                            </details>
+                            <hr/>
+                            <details>
+                                <summary class="font-medium cursor-pointer list-none flex justify-between items-center">Instagram <i class="fas fa-chevron-down"></i></summary>
+                                <div class="pl-4 mt-2 space-y-1 text-gray-600">
+                                    <p>Story</p>
+                                    <p>Picture - portrait</p>
+                                </div>
+                            </details>
+                            <hr/>
+                            <p class="font-medium">YouTube</p>
+                            <hr/>
+                             <p class="font-medium">Pinterest</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="note">
+                    <strong>Ghi chú:</strong> Cung cấp các kích thước được tối ưu sẵn, giúp người dùng tiết kiệm thời gian và đảm bảo hình ảnh hiển thị đẹp nhất trên các nền tảng.
+                </div>
+            </div>
+
+            <!-- Pop-up Mua hàng -->
+            <div>
+                <h2 class="text-xl font-bold text-center mb-4 text-gray-700">5. Pop-up Mua hàng</h2>
+                <div class="screen-container relative h-[450px]">
+                     <div class="h-full bg-gray-200 flex items-center justify-center text-gray-400 text-center p-4">
+                        (Màn hình chỉnh sửa ở nền)
+                    </div>
+                    <div class="modal-overlay">
+                        <div class="modal-content text-center">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Free Version</h3>
+                            <p class="text-gray-600 mb-6">Thank you for using BGKit!<br>Watermark has been reset to default. Please consider buying the app to remove it and support the creator.</p>
+                            <div class="flex space-x-2">
+                                <button class="w-full bg-gray-200 text-gray-700 font-semibold py-2 rounded-lg">Skip</button>
+                                <button class="w-full bg-indigo-600 text-white font-semibold py-2 rounded-lg">Buy App</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="note">
+                    <strong>Ghi chú:</strong> Pop-up này xuất hiện khi người dùng bản miễn phí thực hiện hành động bị giới hạn (ví dụ: tắt watermark khi lưu). Đây là một chiến lược kinh doanh thông minh để khuyến khích nâng cấp.
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
