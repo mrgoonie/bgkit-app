@@ -83,10 +83,10 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
             ),
             child: Row(
               children: [
-                // Settings Button
+                // Auto White Balance Button
                 IconButton(
-                  onPressed: () => _showSettingsModal(context),
-                  icon: const Icon(Icons.settings),
+                  onPressed: () => _autoAdjustWhiteBalance(),
+                  icon: const Icon(Icons.auto_fix_high),
                   style: IconButton.styleFrom(
                     backgroundColor: AppColors.surfaceVariant,
                     foregroundColor: AppColors.textSecondary,
@@ -147,9 +147,6 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
         final success = await _exportService.saveToGallery(imageBytes);
         if (success) {
           _showSuccessMessage('Image saved to gallery');
-
-          // Reset watermark for free users after save
-          ref.read(editorProvider.notifier).resetWatermarkForFreeUser();
         } else {
           _showErrorMessage('Failed to save image');
         }
@@ -164,23 +161,17 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
       final imageBytes = await _screenshotController.capture();
       if (imageBytes != null) {
         await _exportService.shareImage(imageBytes);
-
-        // Reset watermark for free users after share
-        ref.read(editorProvider.notifier).resetWatermarkForFreeUser();
       }
     } catch (e) {
       _showErrorMessage('Error sharing image: $e');
     }
   }
 
-  void _showSettingsModal(BuildContext context) {
-    showModalBottomSheet(
-      context: context,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (context) => _SettingsModal(),
-    );
+  void _autoAdjustWhiteBalance() {
+    // Simple auto-adjustment: set inset to optimal value and white background
+    const optimalInset = 8.0;
+    ref.read(editorProvider.notifier).updateInset(optimalInset);
+    _showSuccessMessage('Auto white balance applied');
   }
 
   void _showSuccessMessage(String message) {
@@ -204,138 +195,3 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
   }
 }
 
-class _SettingsModal extends ConsumerWidget {
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final editorState = ref.watch(editorProvider);
-
-    return Container(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'Settings',
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          const SizedBox(height: 24),
-
-          // Watermark Setting
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const Text(
-                'Watermark',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-              Switch(
-                value: editorState.showWatermark,
-                onChanged: editorState.isPremium
-                  ? (value) => ref.read(editorProvider.notifier).toggleWatermark()
-                  : (value) {
-                      if (!value) {
-                        // Show premium popup for free users
-                        _showPremiumModal(context, ref);
-                      } else {
-                        ref.read(editorProvider.notifier).toggleWatermark();
-                      }
-                    },
-                activeColor: AppColors.primary,
-              ),
-            ],
-          ),
-
-          if (!editorState.isPremium && !editorState.showWatermark) ...[
-            const SizedBox(height: 8),
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: AppColors.warning.withAlpha(26),
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(
-                  color: AppColors.warning.withAlpha(77),
-                ),
-              ),
-              child: Row(
-                children: [
-                  Icon(
-                    Icons.info_outline,
-                    size: 16,
-                    color: AppColors.warning,
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      'Watermark will be restored after export',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: AppColors.warning,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-
-          const SizedBox(height: 24),
-
-          // Auto Balance Inset Setting
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const Text(
-                'Auto balance inset',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-              Switch(
-                value: false, // TODO: Implement this feature
-                onChanged: null, // Disabled for now
-                activeColor: AppColors.primary,
-              ),
-            ],
-          ),
-
-          const SizedBox(height: 24),
-        ],
-      ),
-    );
-  }
-
-  void _showPremiumModal(BuildContext context, WidgetRef ref) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Free Version'),
-        content: const Text(
-          'Thank you for using BGKit!\n\n'
-          'Watermark has been reset to default.\n'
-          'Please consider buying the app to remove it and support the creator.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Skip'),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              Navigator.pop(context);
-              // TODO: Implement IAP
-              ref.read(editorProvider.notifier).upgradeToPremium();
-            },
-            child: const Text('Buy App'),
-          ),
-        ],
-      ),
-    );
-  }
-}

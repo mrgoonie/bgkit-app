@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:screenshot/screenshot.dart';
 import '../../core/constants/app_colors.dart';
-import '../../core/constants/app_constants.dart';
+import '../../data/models/editor_state.dart';
 import '../providers/editor_provider.dart';
 
 class EditorCanvas extends ConsumerWidget {
@@ -58,69 +58,62 @@ class EditorCanvas extends ConsumerWidget {
               ? _getImageAspectRatio(editorState.selectedImage!)
               : editorState.aspectRatio,
           child: Container(
-            decoration: BoxDecoration(
-              color: editorState.useGradient ? null : editorState.backgroundColor,
-              gradient: editorState.useGradient ? editorState.backgroundGradient : null,
-              borderRadius: BorderRadius.circular(editorState.borderRadius),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withAlpha(77),
-                  blurRadius: editorState.shadowBlur,
-                  offset: Offset(0, editorState.shadowBlur * 0.3),
-                ),
-              ],
-            ),
-            child: Stack(
-              children: [
-                // Main image with padding and inset
-                Padding(
-                  padding: EdgeInsets.all(editorState.padding),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(
-                      (editorState.borderRadius - editorState.inset).clamp(0, double.infinity),
+            decoration: _buildBackgroundDecoration(editorState),
+            child: Padding(
+              padding: EdgeInsets.all(editorState.padding),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(editorState.borderRadius),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withAlpha(77),
+                      blurRadius: editorState.shadowBlur,
+                      offset: Offset(0, editorState.shadowBlur * 0.3),
                     ),
-                    child: Container(
-                      margin: EdgeInsets.all(editorState.inset),
-                      child: Image.file(
-                        editorState.selectedImage!,
-                        fit: BoxFit.cover,
-                        width: double.infinity,
-                        height: double.infinity,
-                      ),
+                  ],
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(editorState.borderRadius),
+                  child: Padding(
+                    padding: EdgeInsets.all(editorState.inset),
+                    child: Image.file(
+                      editorState.selectedImage!,
+                      fit: BoxFit.cover,
+                      width: double.infinity,
+                      height: double.infinity,
                     ),
                   ),
                 ),
-
-                // Watermark
-                if (editorState.showWatermark)
-                  Positioned(
-                    bottom: 12,
-                    right: 12,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 4,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.watermark,
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                      child: const Text(
-                        AppConstants.watermarkText,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 10,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ),
-                  ),
-              ],
+              ),
             ),
           ),
         ),
       ),
     );
+  }
+
+  BoxDecoration _buildBackgroundDecoration(EditorState editorState) {
+    switch (editorState.backgroundType) {
+      case BackgroundType.color:
+        return BoxDecoration(
+          color: editorState.backgroundColor,
+        );
+      case BackgroundType.gradient:
+        return BoxDecoration(
+          gradient: editorState.backgroundGradient,
+        );
+      case BackgroundType.image:
+        return BoxDecoration(
+          image: editorState.backgroundImagePath != null
+              ? DecorationImage(
+                  image: AssetImage(editorState.backgroundImagePath!),
+                  fit: BoxFit.cover,
+                )
+              : null,
+          color: editorState.backgroundColor, // Fallback color
+        );
+    }
   }
 
   double _getImageAspectRatio(File imageFile) {

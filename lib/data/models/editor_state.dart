@@ -17,15 +17,14 @@ class EditorState {
   // Background
   final Color backgroundColor;
   final Gradient? backgroundGradient;
-  final bool useGradient;
+  final String? backgroundImagePath;
+  final BackgroundType backgroundType;
 
   // Aspect Ratio
   final double aspectRatio;
   final String aspectRatioName;
 
   // UI State
-  final bool showWatermark;
-  final bool isPremium;
   final String? errorMessage;
 
   const EditorState({
@@ -37,11 +36,10 @@ class EditorState {
     this.inset = AppConstants.defaultInset,
     this.backgroundColor = AppColors.backgroundOrange,
     this.backgroundGradient,
-    this.useGradient = false,
+    this.backgroundImagePath,
+    this.backgroundType = BackgroundType.color,
     this.aspectRatio = AppConstants.aspectRatioAuto,
     this.aspectRatioName = 'Auto',
-    this.showWatermark = true,
-    this.isPremium = false,
     this.errorMessage,
   });
 
@@ -54,11 +52,10 @@ class EditorState {
     double? inset,
     Color? backgroundColor,
     Gradient? backgroundGradient,
-    bool? useGradient,
+    String? backgroundImagePath,
+    BackgroundType? backgroundType,
     double? aspectRatio,
     String? aspectRatioName,
-    bool? showWatermark,
-    bool? isPremium,
     String? errorMessage,
   }) {
     return EditorState(
@@ -70,11 +67,10 @@ class EditorState {
       inset: inset ?? this.inset,
       backgroundColor: backgroundColor ?? this.backgroundColor,
       backgroundGradient: backgroundGradient ?? this.backgroundGradient,
-      useGradient: useGradient ?? this.useGradient,
+      backgroundImagePath: backgroundImagePath ?? this.backgroundImagePath,
+      backgroundType: backgroundType ?? this.backgroundType,
       aspectRatio: aspectRatio ?? this.aspectRatio,
       aspectRatioName: aspectRatioName ?? this.aspectRatioName,
-      showWatermark: showWatermark ?? this.showWatermark,
-      isPremium: isPremium ?? this.isPremium,
       errorMessage: errorMessage ?? this.errorMessage,
     );
   }

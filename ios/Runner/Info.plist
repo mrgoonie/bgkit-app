@@ -45,5 +45,9 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>BGKit needs access to your photo library to import screenshots for editing.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>BGKit needs access to save edited screenshots to your photo library.</string>
 </dict>
 </plist>

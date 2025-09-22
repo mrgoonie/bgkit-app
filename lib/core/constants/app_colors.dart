@@ -57,9 +57,6 @@ class AppColors {
   static const Color warning = Color(0xFFF59E0B);
   static const Color error = Color(0xFFEF4444);
 
-  // Watermark
-  static const Color watermark = Color(0x66000000);
-
   // Helper method to get background colors list
   static List<Color> getBackgroundColors() {
     return const [
@@ -81,5 +78,10 @@ class AppColors {
       blueGradient,
       purpleGradient,
     ];
+  }
+
+  // Helper method to get background image asset paths
+  static List<String> getBackgroundImages() {
+    return List.generate(40, (index) => 'assets/images/backgrounds/Rectangle-${index + 1}.png');
   }
 }

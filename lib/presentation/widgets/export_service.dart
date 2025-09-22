@@ -33,9 +33,11 @@ class ExportService {
       await imageFile.writeAsBytes(imageBytes);
 
       // Share the file
-      await Share.shareXFiles(
-        [XFile(imagePath)],
-        text: 'Created with BGKit',
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [XFile(imagePath)],
+          text: 'Created with BGKit',
+        ),
       );
 
       // Clean up temporary file after a delay

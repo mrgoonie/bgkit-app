@@ -14,8 +14,9 @@ class EditorControls extends ConsumerWidget {
 
     return Padding(
       padding: const EdgeInsets.all(16),
-      child: Column(
-        children: [
+      child: SingleChildScrollView(
+        child: Column(
+          children: [
           // Sliders Row 1
           Row(
             children: [
@@ -115,7 +116,7 @@ class EditorControls extends ConsumerWidget {
                     itemCount: ref.watch(backgroundColorListProvider).length,
                     itemBuilder: (context, index) {
                       final color = ref.watch(backgroundColorListProvider)[index];
-                      final isSelected = !editorState.useGradient &&
+                      final isSelected = editorState.backgroundType == BackgroundType.color &&
                           editorState.backgroundColor == color;
 
                       return Padding(
@@ -152,21 +153,25 @@ class EditorControls extends ConsumerWidget {
                 ),
                 const SizedBox(width: 8),
                 IconButton(
-                  onPressed: () => _showGradientPicker(context, ref),
+                  onPressed: () => _showBackgroundImagePicker(context, ref),
                   icon: Container(
                     width: 24,
                     height: 24,
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       gradient: AppColors.purpleGradient,
                       shape: BoxShape.circle,
                     ),
-                    child: editorState.useGradient
+                    child: editorState.backgroundType == BackgroundType.image
                         ? const Icon(
                             Icons.check,
                             size: 16,
                             color: Colors.white,
                           )
-                        : null,
+                        : const Icon(
+                            Icons.image,
+                            size: 16,
+                            color: Colors.white,
+                          ),
                   ),
                   style: IconButton.styleFrom(
                     backgroundColor: AppColors.surfaceVariant,
@@ -179,6 +184,7 @@ class EditorControls extends ConsumerWidget {
             ),
           ),
         ],
+        ),
       ),
     );
   }
@@ -218,7 +224,7 @@ class EditorControls extends ConsumerWidget {
     );
   }
 
-  void _showGradientPicker(BuildContext context, WidgetRef ref) {
+  void _showBackgroundImagePicker(BuildContext context, WidgetRef ref) {
     showModalBottomSheet(
       context: context,
       shape: const RoundedRectangleBorder(
@@ -231,40 +237,46 @@ class EditorControls extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Gradient Backgrounds',
+              'Background Images',
               style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                 fontWeight: FontWeight.bold,
               ),
             ),
             const SizedBox(height: 20),
             SizedBox(
-              height: 60,
-              child: ListView.builder(
-                scrollDirection: Axis.horizontal,
-                itemCount: ref.watch(backgroundGradientListProvider).length,
+              height: 200,
+              child: GridView.builder(
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 4,
+                  crossAxisSpacing: 12,
+                  mainAxisSpacing: 12,
+                  childAspectRatio: 1.0,
+                ),
+                itemCount: ref.watch(backgroundImageListProvider).length,
                 itemBuilder: (context, index) {
-                  final gradient = ref.watch(backgroundGradientListProvider)[index];
+                  final imagePath = ref.watch(backgroundImageListProvider)[index];
 
-                  return Padding(
-                    padding: const EdgeInsets.only(right: 16),
-                    child: GestureDetector(
-                      onTap: () {
-                        ref.read(editorProvider.notifier).updateBackgroundGradient(gradient);
-                        Navigator.pop(context);
-                      },
-                      child: Container(
-                        width: 80,
-                        height: 60,
-                        decoration: BoxDecoration(
-                          gradient: gradient,
-                          borderRadius: BorderRadius.circular(12),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withAlpha(26),
-                              blurRadius: 8,
-                              offset: const Offset(0, 2),
-                            ),
-                          ],
+                  return GestureDetector(
+                    onTap: () {
+                      ref.read(editorProvider.notifier).updateBackgroundImage(imagePath);
+                      Navigator.pop(context);
+                    },
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(12),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withAlpha(26),
+                            blurRadius: 8,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(12),
+                        child: Image.asset(
+                          imagePath,
+                          fit: BoxFit.cover,
                         ),
                       ),
                     ),

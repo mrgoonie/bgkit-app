@@ -2,9 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import '../../data/models/editor_state.dart';
-import '../../core/constants/app_constants.dart';
 import '../../core/constants/app_colors.dart';
 
 class EditorNotifier extends Notifier<EditorState> {
@@ -17,13 +15,7 @@ class EditorNotifier extends Notifier<EditorState> {
   final ImagePicker _imagePicker = ImagePicker();
 
   Future<void> _initializeState() async {
-    final prefs = await SharedPreferences.getInstance();
-    final isPremium = prefs.getBool(AppConstants.keyPurchaseCompleted) ?? false;
-
-    state = state.copyWith(
-      isPremium: isPremium,
-      showWatermark: !isPremium,
-    );
+    // Initialize any required state here
   }
 
   // Image Selection
@@ -75,15 +67,25 @@ class EditorNotifier extends Notifier<EditorState> {
   void updateBackgroundColor(Color color) {
     state = state.copyWith(
       backgroundColor: color,
-      useGradient: false,
+      backgroundType: BackgroundType.color,
       backgroundGradient: null,
+      backgroundImagePath: null,
     );
   }
 
   void updateBackgroundGradient(Gradient gradient) {
     state = state.copyWith(
       backgroundGradient: gradient,
-      useGradient: true,
+      backgroundType: BackgroundType.gradient,
+      backgroundImagePath: null,
+    );
+  }
+
+  void updateBackgroundImage(String imagePath) {
+    state = state.copyWith(
+      backgroundImagePath: imagePath,
+      backgroundType: BackgroundType.image,
+      backgroundGradient: null,
     );
   }
 
@@ -103,43 +105,26 @@ class EditorNotifier extends Notifier<EditorState> {
     updateAspectRatio(preset.aspectRatio, preset.name);
   }
 
-  // Watermark
-  void toggleWatermark() {
-    if (!state.isPremium) {
-      // For free users, watermark can only be temporarily disabled
-      state = state.copyWith(showWatermark: !state.showWatermark);
-    }
-  }
-
-  void resetWatermarkForFreeUser() {
-    if (!state.isPremium) {
-      state = state.copyWith(showWatermark: true);
-    }
-  }
-
-  // Premium
-  Future<void> upgradeToPremium() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool(AppConstants.keyPurchaseCompleted, true);
-
-    state = state.copyWith(
-      isPremium: true,
-      showWatermark: false,
-    );
-  }
 
   // Reset
   void resetToDefault() {
     state = EditorState(
       selectedImage: state.selectedImage,
-      isPremium: state.isPremium,
-      showWatermark: state.isPremium ? false : true,
     );
   }
 
   // Clear
   void clearImage() {
     state = state.copyWith(selectedImage: null);
+  }
+
+  // Set shared image from external sources
+  void setSharedImage(File imageFile) {
+    state = state.copyWith(
+      selectedImage: imageFile,
+      isLoading: false,
+      errorMessage: null,
+    );
   }
 
   // Error handling
@@ -170,6 +155,10 @@ final backgroundColorListProvider = Provider<List<Color>>((ref) {
 
 final backgroundGradientListProvider = Provider<List<Gradient>>((ref) {
   return AppColors.getGradientBackgrounds();
+});
+
+final backgroundImageListProvider = Provider<List<String>>((ref) {
+  return AppColors.getBackgroundImages();
 });
 
 final aspectRatioPresetsProvider = Provider<List<AspectRatioPreset>>((ref) {

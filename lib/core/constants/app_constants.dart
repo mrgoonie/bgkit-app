@@ -2,7 +2,6 @@ class AppConstants {
   // App Info
   static const String appName = 'BGKit';
   static const String appVersion = '1.5.16';
-  static const String watermarkText = 'Screenshot by BGKit.com';
 
   // Canvas Settings
   static const double minPadding = 0.0;
@@ -47,11 +46,6 @@ class AppConstants {
     0xFF9C27B0, // Deep purple
   ];
 
-  // IAP
-  static const String removeWatermarkProductId = 'remove_watermark';
-
   // Shared Preferences Keys
-  static const String keyWatermarkDisabled = 'watermark_disabled';
-  static const String keyPurchaseCompleted = 'purchase_completed';
   static const String keyFirstLaunch = 'first_launch';
 }
